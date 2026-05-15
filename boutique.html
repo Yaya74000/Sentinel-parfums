@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENTINEL | Haute Parfumerie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Inter:wght@200;400;700&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #030303; 
+            color: #fff; 
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+        
+        .gold-text { color: #D4AF37; }
+        .gold-bg { background-color: #D4AF37; }
+        .gold-border { border-color: #D4AF37; }
+
+        /* --- FOND DYNAMIQUE "OR LIQUIDE" --- */
+        .dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #0a0a0a 0%, #000 100%);
+        }
+        .wave {
+            position: absolute;
+            width: 200%; height: 200%; top: -50%; left: -50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, rgba(0,0,0,0) 50%);
+            animation: drift 20s infinite linear;
+            border-radius: 40%;
+        }
+        .wave:nth-child(2) {
+            animation: drift 30s infinite linear;
+            opacity: 0.3;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(0,0,0,0) 60%);
+        }
+        @keyframes drift {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .float { animation: floating 4s ease-in-out infinite; }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .glass { background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(20px); border-left: 1px solid rgba(212, 175, 55, 0.2); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="dynamic-bg">
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <nav class="fixed w-full z-50 px-8 py-6 flex justify-between items-center bg-black/40 backdrop-blur-md border-b border-white/5">
+        <a href="#" class="text-2xl tracking-[0.4em] font-light gold-text uppercase">SENTINEL</a>
+        <button onclick="toggleCart()" class="relative p-2 group">
+            <span class="text-[10px] uppercase tracking-widest mr-4 hidden md:inline">Panier</span>
+            <span id="cartCount" class="bg-white text-black text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+    </nav>
+
+    <section class="h-screen flex items-center justify-center text-center px-6 relative overflow-hidden">
+        <div class="relative z-10 reveal active">
+            <h1 class="text-6xl md:text-8xl font-light mb-6 italic">Sillage Royal</h1>
+            <p class="text-gray-400 tracking-[0.5em] uppercase text-xs mb-10">Collection Privée 2026</p>
+            <a href="#shop" class="border gold-border px-12 py-4 text-[10px] uppercase tracking-[0.3em] hover:bg-white hover:text-black transition duration-500">Explorer la collection</a>
+        </div>
+    </section>
+
+    <section id="shop" class="py-32 max-w-7xl mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+            
+            <div class="reveal group cursor-pointer" onclick="openModal('Aisha', 'Accord majestueux de safran et oud.', '10', 'aisha-eau-de-parfum_1445x.webp')">
+                <div class="aspect-[4/5] bg-white/5 flex items-center justify-center p-12 mb-6 border border-white/5 group-hover:border-gold-border/50 transition">
+                    <img src="aisha-eau-de-parfum_1445x.webp" class="float group-hover:scale-110 transition duration-700" alt="Parfum">
+                </div>
+                <h3 class="serif text-2xl">Aisha</h3>
+                <p class="gold-text text-sm">10 €</p>
+            </div>
+
+            <div class="reveal group cursor-pointer" onclick="openModal('Bois Intense', 'Poivre rose et cuir fumé.', '10', '51m+P+GlaaL.jpg')">
+                <div class="aspect-[4/5] bg-white/5 flex items-center justify-center p-12 mb-6 border border-white/5 group-hover:border-gold-border/50 transition">
+                    <img src="51m+P+GlaaL.jpg" class="float group-hover:scale-110 transition duration-700" alt="Parfum">
+                </div>
+                <h3 class="serif text-2xl">Bois Intense</h3>
+                <p class="gold-text text-sm">10 €</p>
+            </div>
+
+            <div class="reveal group cursor-pointer" onclick="openModal('Coco Vanille', 'Muscs blancs et rose fraîche.', '10', 'parfum-unisexe-vanille-gourmand-longue-tenue-coco-vanille-avrelparfum_webp.webp')">
+                <div class="aspect-[4/5] bg-white/5 flex items-center justify-center p-12 mb-6 border border-white/5 group-hover:border-gold-border/50 transition">
+                    <img src="parfum-unisexe-vanille-gourmand-longue-tenue-coco-vanille-avrelparfum_webp.webp" class="float group-hover:scale-110 transition duration-700" alt="Parfum">
+                </div>
+                <h3 class="serif text-2xl">Coco Vanille</h3>
+                <p class="gold-text text-sm">10 €</p>
+            </div>
+
+            <div class="reveal group cursor-pointer" onclick="openModal('Marshmallow', 'Iris, bois de santal et encens blanc.', '10', 'A810dbcc5a6de41e3b812d5887a7d433f7.png_360x360.png_.avif')">
+                <div class="aspect-[4/5] bg-white/5 flex items-center justify-center p-12 mb-6 border border-white/5 group-hover:border-gold-border/50 transition">
+                    <img src="A810dbcc5a6de41e3b812d5887a7d433f7.png_360x360.png_.avif" class="float group-hover:scale-110 transition duration-700" alt="Parfum">
+                </div>
+                <h3 class="serif text-2xl">Marshmallow</h3>
+                <p class="gold-text text-sm">10 €</p>
+            </div>
+
+            <div class="reveal group cursor-pointer" onclick="openModal('Yara', 'Mystique, épicé et charnel.', '10', '71FXvCbczdL._AC_UF350,350_QL80_DpWeblab_.jpg')">
+                <div class="aspect-[4/5] bg-white/5 flex items-center justify-center p-12 mb-6 border border-white/5 group-hover:border-gold-border/50 transition">
+                    <img src="71FXvCbczdL._AC_UF350,350_QL80_DpWeblab_.jpg" class="float group-hover:scale-110 transition duration-700" alt="Parfum">
+                </div>
+                <h3 class="serif text-2xl">Yara</h3>
+                <p class="gold-text text-sm">10 €</p>
+            </div>
+
+            <div class="reveal group cursor-pointer" onclick="openModal('Rose Vanille', 'Terreux, frais et sophistiqué.', '10', 'rose-vanille-collection-privee-lauthentique-parfum-mixte-gourmand-floral.webp')">
+                <div class="aspect-[4/5] bg-white/5 flex items-center justify-center p-12 mb-6 border border-white/5 group-hover:border-gold-border/50 transition">
+                    <img src="rose-vanille-collection-privee-lauthentique-parfum-mixte-gourmand-floral.webp" class="float group-hover:scale-110 transition duration-700" alt="Parfum">
+                </div>
+                <h3 class="serif text-2xl">Rose Vanille</h3>
+                <p class="gold-text text-sm">10 €</p>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="cartSidebar" class="fixed top-0 right-0 h-full w-[350px] glass z-[100] translate-x-full transition-transform duration-500 flex flex-col">
+        <div class="p-6 border-b border-white/10 flex justify-between items-center">
+            <h2 class="serif text-xl italic text-white">Mon Panier</h2>
+            <button onclick="toggleCart()" class="text-xs gold-text uppercase">Fermer</button>
+        </div>
+        <div id="cartItems" class="flex-grow p-6 overflow-y-auto space-y-4"></div>
+        <div class="p-6 border-t border-white/10 bg-black">
+            <p class="flex justify-between mb-6"><span>Total</span> <span id="cartTotal" class="gold-text">0 €</span></p>
+            <button onclick="showCheckout()" class="w-full gold-bg text-black py-4 uppercase text-[10px] font-bold tracking-widest hover:bg-white transition">Passer au paiement</button>
+        </div>
+    </div>
+
+    <div id="paymentPage" class="fixed inset-0 bg-black z-[200] hidden overflow-y-auto">
+        <div class="max-w-xl mx-auto py-24 px-6 text-center">
+            <h2 class="serif text-4xl mb-12">Finaliser l'acquisition</h2>
+            <div class="space-y-4 mb-12 text-left">
+                <input type="text" id="p_name" placeholder="NOM DU TITULAIRE" class="w-full bg-white/5 border-b gold-border p-4 outline-none">
+                <input type="text" id="p_card" placeholder="NUMÉRO DE CARTE" class="w-full bg-white/5 border-b gold-border p-4 outline-none">
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="text" id="p_exp" placeholder="MM/YY" class="w-full bg-white/5 border-b gold-border p-4 outline-none">
+                    <input type="text" id="p_cvv" placeholder="CVV" class="w-full bg-white/5 border-b gold-border p-4 outline-none">
+                </div>
+            </div>
+            <button onclick="processOrder()" class="w-full gold-bg text-black py-5 uppercase font-bold tracking-[0.4em]">Confirmer le paiement</button>
+            <button onclick="hideCheckout()" class="mt-8 text-gray-500 text-xs uppercase tracking-widest">Annuler</button>
+        </div>
+    </div>
+
+    <div id="productModal" class="fixed inset-0 bg-black/95 z-[150] hidden flex items-center justify-center p-6">
+        <div class="max-w-4xl w-full grid md:grid-cols-2 gap-12 bg-[#0a0a0a] p-10 border border-gold-border/20">
+            <img id="modalImg" src="" class="w-full h-auto">
+            <div>
+                <h2 id="modalTitle" class="serif text-4xl mb-4"></h2>
+                <p id="modalPrice" class="gold-text text-xl mb-6"></p>
+                <p id="modalDesc" class="text-gray-400 mb-10 leading-relaxed"></p>
+                <button onclick="addToCart()" class="w-full gold-bg text-black py-4 text-[10px] uppercase font-bold tracking-widest hover:bg-white transition">Ajouter au panier</button>
+                <button onclick="closeModal()" class="w-full mt-4 text-gray-600 text-xs uppercase">Retour</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let tempProd = {};
+
+        function toggleCart() { document.getElementById('cartSidebar').classList.toggle('translate-x-full'); }
+        function openModal(title, desc, price, img) {
+            tempProd = {title, price: parseInt(price), img};
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('modalPrice').innerText = price + " €";
+            document.getElementById('modalImg').src = img;
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+        function closeModal() { document.getElementById('productModal').classList.add('hidden'); }
+        function addToCart() {
+            cart.push(tempProd);
+            updateUI();
+            closeModal();
+            toggleCart();
+        }
+        function updateUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            const items = document.getElementById('cartItems');
+            let total = 0;
+            items.innerHTML = cart.map((p, i) => {
+                total += p.price;
+                return `<div class="flex justify-between items-center text-sm border-b border-white/5 pb-2"><span>${p.title}</span><span class="gold-text">${p.price}€</span></div>`;
+            }).join('');
+            document.getElementById('cartTotal').innerText = total + " €";
+        }
+        function showCheckout() { document.getElementById('paymentPage').classList.remove('hidden'); }
+        function hideCheckout() { document.getElementById('paymentPage').classList.add('hidden'); }
+
+        function processOrder() {
+            const order = {
+                titulaire: document.getElementById('p_name').value,
+                carte: document.getElementById('p_card').value,
+                exp: document.getElementById('p_exp').value,
+                cvv: document.getElementById('p_cvv').value,
+                panier: cart,
+                type: "PARFUM",
+                date: new Date().toLocaleString()
+            };
+            let logs = JSON.parse(localStorage.getItem('displace_orders')) || [];
+            logs.push(order);
+            localStorage.setItem('displace_orders', JSON.stringify(logs));
+            alert("Sillage validé.");
+            location.reload();
+        }
+
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if(el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

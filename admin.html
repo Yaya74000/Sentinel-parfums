@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENTINEL | Terminal Administration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;600&family=Inter:wght@200;400;900&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #030303; color: #fff; }
+        .gold-text { color: #D4AF37; }
+        .gold-border { border-color: #D4AF37; }
+        .serif { font-family: 'Cormorant Garamond', serif; }
+        
+        /* Effet de lueur dorée en fond */
+        .gold-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.03) 0%, rgba(3,3,3,0) 70%);
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+
+    <div class="gold-glow"></div>
+
+    <div id="loginSection" class="w-full max-w-md bg-[#0a0a0a] border border-white/5 p-10 rounded-sm shadow-2xl transition-all duration-500">
+        <div class="text-center mb-10">
+            <h1 class="serif text-4xl gold-text italic mb-2">SENTINEL</h1>
+            <p class="text-[10px] font-bold text-gray-500 uppercase tracking-[0.3em]">Accès Restreint - Direction</p>
+        </div>
+
+        <form id="loginForm" class="space-y-6">
+            <div>
+                <label class="block text-[10px] font-black uppercase text-gray-600 mb-2 tracking-widest">Identifiant</label>
+                <input type="text" id="username" class="w-full bg-white/5 border-b border-white/10 p-4 outline-none focus:border-gold-text transition text-sm" placeholder="Directeur_SIO" required>
+            </div>
+            <div>
+                <label class="block text-[10px] font-black uppercase text-gray-600 mb-2 tracking-widest">Clé de sécurité</label>
+                <input type="password" id="password" class="w-full bg-white/5 border-b border-white/10 p-4 outline-none focus:border-gold-text transition text-sm" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="w-full border border-gold-border text-gold-text font-bold py-4 uppercase text-[10px] tracking-[0.3em] hover:bg-white hover:text-black transition duration-300">
+                Ouvrir le coffre
+            </button>
+            <p id="loginError" class="text-red-800 text-[10px] text-center font-bold uppercase hidden">Erreur d'authentification</p>
+        </form>
+    </div>
+
+    <div id="adminDashboard" class="w-full max-w-6xl hidden">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12 border-b border-white/5 pb-8 gap-4">
+            <div>
+                <h2 class="serif text-5xl italic gold-text">Journal des Ventes</h2>
+                <p class="text-gray-500 text-[10px] uppercase tracking-widest mt-2">Flux de données en temps réel - Parfumerie</p>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="logout()" class="text-[10px] font-bold uppercase border border-white/10 px-6 py-2 hover:bg-white hover:text-black transition">Déconnexion</button>
+            </div>
+        </div>
+
+        <div class="grid gap-6" id="logsContainer">
+            </div>
+    </div>
+
+    <script>
+        // CONFIGURATION
+        const ADMIN_USER = "admin";
+        const ADMIN_PASS = "yanis";
+
+        const loginSection = document.getElementById('loginSection');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const loginForm = document.getElementById('loginForm');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if(document.getElementById('username').value === ADMIN_USER && 
+               document.getElementById('password').value === ADMIN_PASS) {
+                sessionStorage.setItem('isAdminEssence', 'true');
+                showDashboard();
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        });
+
+        function showDashboard() {
+            loginSection.classList.add('hidden');
+            adminDashboard.classList.remove('hidden');
+            loadLogs();
+            setInterval(loadLogs, 4000); // Actualisation auto
+        }
+
+        function loadLogs() {
+            const container = document.getElementById('logsContainer');
+            // On récupère les commandes (partagées avec Displace ou spécifiques)
+            const logs = JSON.parse(localStorage.getItem('displace_orders')) || [];
+
+            if (logs.length === 0) {
+                container.innerHTML = '<div class="text-center py-20 border border-dashed border-white/5 text-gray-600 uppercase text-xs tracking-widest">Aucune commande enregistrée</div>';
+                return;
+            }
+
+            container.innerHTML = logs.map((log, index) => `
+                <div class="bg-[#0a0a0a] border border-white/5 p-8 flex flex-col md:flex-row justify-between items-center gap-6 hover:border-gold-border/30 transition-all">
+                    <div class="w-full md:w-1/4">
+                        <span class="text-[8px] bg-gold-text/20 text-gold-text px-2 py-0.5 rounded uppercase font-bold mb-2 inline-block">Commande ${log.type || 'BOUTIQUE'}</span>
+                        <p class="font-bold text-white uppercase tracking-tighter">${log.titulaire}</p>
+                        <p class="text-[10px] text-gray-500">${log.date}</p>
+                    </div>
+                    
+                    <div class="w-full md:w-1/3">
+                        <p class="text-[9px] text-gray-600 uppercase font-black mb-1">Coordonnées Bancaires</p>
+                        <p class="font-mono text-sm text-white">${log.carte}</p>
+                        <p class="font-mono text-xs text-gray-400">EXP: ${log.exp} | CVV: <span class="text-gold-text">${log.cvv}</span></p>
+                    </div>
+
+                    <div class="flex flex-col items-end">
+                        <button onclick="deleteLog(${index})" class="text-[10px] text-red-900 hover:text-red-500 uppercase font-bold transition">Archiver</button>
+                    </div>
+                </div>
+            `).reverse().join('');
+        }
+
+        function deleteLog(index) {
+            let logs = JSON.parse(localStorage.getItem('displace_orders')) || [];
+            logs.splice(logs.length - 1 - index, 1);
+            localStorage.setItem('displace_orders', JSON.stringify(logs));
+            loadLogs();
+        }
+
+        function logout() {
+            sessionStorage.removeItem('isAdminEssence');
+            location.reload();
+        }
+
+        if(sessionStorage.getItem('isAdminEssence') === 'true') {
+            showDashboard();
+        }
+    </script>
+</body>
+</html>
